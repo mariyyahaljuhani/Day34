@@ -1,0 +1,53 @@
+"""
+Day 34 Activity: Pattern Discovery
+Tasks:
+1) Create faceted plots (row/col)
+2) Add trend overlays or grouped plots
+3) Identify non-obvious pattern
+"""
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1️⃣ Load dataset
+df = pd.read_csv("data/day34_patterns.csv")
+
+# 2️⃣ Create faceted scatterplot with trend overlay
+g = sns.relplot(
+    data=df,
+    x="experience_years",
+    y="salary",
+    hue="department",
+    col="education_level",      # Facet by education level
+    kind="scatter",
+    height=5,
+    aspect=1
+)
+
+# Add regression trend line inside each facet
+for ax in g.axes.flat:
+    sns.regplot(
+        data=df,
+        x="experience_years",
+        y="salary",
+        scatter=False,
+        ax=ax,
+        color="black"
+    )
+
+plt.show()
+
+
+# 3️⃣ Grouped plot (alternative pattern view)
+plt.figure(figsize=(8,6))
+
+sns.barplot(
+    data=df,
+    x="education_level",
+    y="salary",
+    hue="department"
+)
+
+plt.title("Average Salary by Education and Department")
+plt.show()
